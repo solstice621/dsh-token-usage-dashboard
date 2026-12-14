@@ -234,19 +234,21 @@ function startInterval(callback, delay) {
   return intervalRef ? intervalRef(callback, delay) : null
 }
 
-// 自适应单行数值：测得溢出时按比例缩小字号（22px 起，最低 12px）
+// 优先缩小单行数值，达到可读字号下限仍放不下时换行。
 function FitValue(props) {
   const ref = React.useRef(null)
   React.useLayoutEffect(() => {
     const el = ref.current
     if (!el) return undefined
     const fit = () => {
+      el.classList.remove('tks-card-value-wrap')
       el.style.fontSize = '22px'
       const avail = el.clientWidth
       const need = el.scrollWidth
       if (need > avail && need > 0) {
         el.style.fontSize = Math.max(12, Math.floor(22 * avail / need)) + 'px'
       }
+      if (el.scrollWidth > avail) el.classList.add('tks-card-value-wrap')
     }
     fit()
     if (typeof ResizeObserver !== 'undefined') {
@@ -500,6 +502,7 @@ const CSS = [
   '.tks-card+.tks-card{border-left:1px solid rgba(128,128,128,.2)}',
   // 数值：nowrap + 定高 30px，字号由 FitValue 自适应收缩；定高保证各卡标签同一高度
   '.tks-card-value{width:100%;height:30px;line-height:30px;font-size:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+  '.tks-card-value-wrap{height:auto;min-height:30px;line-height:1.25;white-space:normal;overflow-wrap:anywhere}',
   '.tks-card-label{font-size:12px;opacity:.6;margin-top:6px}',
   '.tks-card-sub{font-size:11px;opacity:.45;margin-top:4px}',
   '.tks-activity-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}',

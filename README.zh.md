@@ -1,6 +1,6 @@
 # dsh-token-usage-dashboard — Token 用量统计（Codex 风格）
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![dsh-plugin](https://img.shields.io/badge/topic-dsh--plugin-blue)](https://github.com/topics/dsh-plugin)
 [![deepseek-harness](https://img.shields.io/badge/topic-deepseek--harness-blue)](https://github.com/topics/deepseek-harness)
 
@@ -124,4 +124,4 @@ dsh --profile web   # 重启后生效
 
 ## 📄 License
 
-MIT
+[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)

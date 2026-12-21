@@ -239,16 +239,17 @@ function FitValue(props) {
   const ref = React.useRef(null)
   React.useLayoutEffect(() => {
     const el = ref.current
-    if (!el) return undefined
+    const value = el?.firstElementChild
+    if (!value) return undefined
     const fit = () => {
       el.classList.remove('tks-card-value-wrap')
       el.style.fontSize = '22px'
-      const avail = el.clientWidth
-      const need = el.scrollWidth
-      if (need > avail && need > 0) {
+      const avail = el.getBoundingClientRect().width
+      const need = value.getBoundingClientRect().width
+      if (avail > 0 && need > avail) {
         el.style.fontSize = Math.max(12, Math.floor(22 * avail / need)) + 'px'
+        if (value.getBoundingClientRect().width > avail) el.classList.add('tks-card-value-wrap')
       }
-      if (el.scrollWidth > avail) el.classList.add('tks-card-value-wrap')
     }
     fit()
     if (typeof ResizeObserver !== 'undefined') {
@@ -258,7 +259,7 @@ function FitValue(props) {
     }
     return undefined
   }, [props.text])
-  return h('div', { ref: ref, className: 'tks-card-value' }, props.text)
+  return h('div', { ref: ref, className: 'tks-card-value' }, h('span', null, props.text))
 }
 
 function StatCard(props) {
@@ -302,8 +303,8 @@ function Heatmap(props) {
     if (!el) return undefined
     const fit = () => {
       const avail = el.clientWidth
-      const size = Math.max(4, Math.min(16,
-        Math.floor((avail - 4 - (GRID_COLUMNS - 1) * 1) / GRID_COLUMNS)))
+      // Fractional cells keep the newest columns visible in a narrow panel.
+      const size = Math.max(1, Math.min(16, (avail - 4 - (GRID_COLUMNS - 1)) / GRID_COLUMNS))
       el.style.setProperty('--tks-size', size + 'px')
       positionTooltip(hoveredRef.current, el)
     }
@@ -493,7 +494,7 @@ function RunCard() {
 }
 
 const CSS = [
-  '.tks-root{padding:8px 4px;max-width:960px}',
+  '.tks-root{padding:8px 4px;max-width:960px;container:tks-dashboard / inline-size}',
   '.tks-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}',
   '.tks-title{font-size:20px;font-weight:600}',
   '.tks-subtitle{font-size:12px;opacity:.6;margin-top:4px}',
@@ -550,6 +551,11 @@ const CSS = [
   '.tks-model-val{font-weight:600;flex-shrink:0}',
   '.tks-model-bar-wrap{height:6px;border-radius:3px;background:rgba(128,128,128,.15);overflow:hidden}',
   '.tks-model-bar{height:100%;border-radius:3px;background:#e5764c}',
+  '@container tks-dashboard (max-width:380px){',
+  '  .tks-cards{flex-wrap:wrap;gap:8px;border:0;overflow:visible}',
+  '  .tks-cards .tks-card{flex:1 1 72px;box-sizing:border-box;border:1px solid rgba(128,128,128,.25);border-radius:8px}',
+  '  .tks-insights-row{flex-direction:column}',
+  '}',
   '.tks-runcard{font-size:13px;line-height:1.7}',
 ].join('\n')
 

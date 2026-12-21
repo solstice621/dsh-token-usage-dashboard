@@ -303,8 +303,8 @@ function Heatmap(props) {
     if (!el) return undefined
     const fit = () => {
       const avail = el.clientWidth
-      const size = Math.max(4, Math.min(16,
-        Math.floor((avail - 4 - (GRID_COLUMNS - 1) * 1) / GRID_COLUMNS)))
+      // Fractional cells keep the newest columns visible in a narrow panel.
+      const size = Math.max(1, Math.min(16, (avail - 4 - (GRID_COLUMNS - 1)) / GRID_COLUMNS))
       el.style.setProperty('--tks-size', size + 'px')
       positionTooltip(hoveredRef.current, el)
     }

@@ -493,7 +493,7 @@ function RunCard() {
 }
 
 const CSS = [
-  '.tks-root{padding:8px 4px;max-width:960px}',
+  '.tks-root{padding:8px 4px;max-width:960px;container:tks-dashboard / inline-size}',
   '.tks-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}',
   '.tks-title{font-size:20px;font-weight:600}',
   '.tks-subtitle{font-size:12px;opacity:.6;margin-top:4px}',
@@ -550,6 +550,11 @@ const CSS = [
   '.tks-model-val{font-weight:600;flex-shrink:0}',
   '.tks-model-bar-wrap{height:6px;border-radius:3px;background:rgba(128,128,128,.15);overflow:hidden}',
   '.tks-model-bar{height:100%;border-radius:3px;background:#e5764c}',
+  '@container tks-dashboard (max-width:380px){',
+  '  .tks-cards{flex-wrap:wrap;gap:8px;border:0;overflow:visible}',
+  '  .tks-cards .tks-card{flex:1 1 72px;box-sizing:border-box;border:1px solid rgba(128,128,128,.25);border-radius:8px}',
+  '  .tks-insights-row{flex-direction:column}',
+  '}',
   '.tks-runcard{font-size:13px;line-height:1.7}',
 ].join('\n')
 

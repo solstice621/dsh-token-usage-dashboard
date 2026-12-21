@@ -239,16 +239,17 @@ function FitValue(props) {
   const ref = React.useRef(null)
   React.useLayoutEffect(() => {
     const el = ref.current
-    if (!el) return undefined
+    const value = el?.firstElementChild
+    if (!value) return undefined
     const fit = () => {
       el.classList.remove('tks-card-value-wrap')
       el.style.fontSize = '22px'
-      const avail = el.clientWidth
-      const need = el.scrollWidth
-      if (need > avail && need > 0) {
+      const avail = el.getBoundingClientRect().width
+      const need = value.getBoundingClientRect().width
+      if (avail > 0 && need > avail) {
         el.style.fontSize = Math.max(12, Math.floor(22 * avail / need)) + 'px'
+        if (value.getBoundingClientRect().width > avail) el.classList.add('tks-card-value-wrap')
       }
-      if (el.scrollWidth > avail) el.classList.add('tks-card-value-wrap')
     }
     fit()
     if (typeof ResizeObserver !== 'undefined') {
@@ -258,7 +259,7 @@ function FitValue(props) {
     }
     return undefined
   }, [props.text])
-  return h('div', { ref: ref, className: 'tks-card-value' }, props.text)
+  return h('div', { ref: ref, className: 'tks-card-value' }, h('span', null, props.text))
 }
 
 function StatCard(props) {
